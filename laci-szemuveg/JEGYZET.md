@@ -52,3 +52,23 @@ Gyártó: SUNREEVE Co., Ltd. (masaki-matsushima.jp); EU/HU forgalmazó nincs.
 - MF-1279: 2023, 57□17-148, B 33.4, Ti/β-Ti/CP; Glasspapa col.4 ¥23 100 elfogyott.
 - Nem hivatalos utód, hanem testvér/frissítés (mélyebb lencse, szélesebb).
 - Japán bolt nem szállít külföldre → Buyee proxy. Vám 2,2% (CN 9003 19 00; JP preferencia valószínű 0%), ≤€150 flat €3; ÁFA 27%. Landed (szállítás nélkül): 1278 ~€181, 1320 ~€247.
+
+## Kutatás 2 – széles alternatívák (V=oldalon látott, S=kivonat, I=becslés)
+- Blackfin (IT, tömör titán front, β-Ti szár; ár ~€450–700 I):
+  BF1086 Brant A56 B43 W149 sz150 16.1g [V]; BF1001 Kingston A58 B42 W145 sz150 13.5g [V]; BF1062 Camano A58 B42 W145 sz150 [V]; BF1118 Bergen A57 B43 W144 sz145 9.1g [V]; BF1099 Bayshore A58 B45 W143 sz150 [V]; BF1138 Vitra F5 A58 W150 sz160 6g [V].
+- Ørgreen Europa 58□17-145 "slightly larger faces" [V]; IO 57□18-145 [V]; ~€500–650 [I].
+- Lindberg Spirit Titanium 2525 keret nélküli, 52/54/56□22, szár 130–155 [V/S], ~$645–830; Thintanium 5551 55-17-150, $750 [V].
+- Porsche Design P8766 58□16-145 titán, $465 [V retailer].
+- Maybach The Ultimate I 57□18-145, aranyozott titán, $1155–1270 [V].
+- Cartier CT0655O Santos keret nélküli 59□15-145, $1645 [S]; CT0407O 57-18-145 [S].
+- Silhouette Momentum 5529 keret nélküli, €485, S/M/L/XL méret [V].
+- Kazuo Kawasaki ACT-18 55□17-150 B31 [V].
+- 999.9: max W~144–145, szár 140–143 → másodlagos.
+- Teljes szélesség: MF-1278 ~150 mm (Glasspapa mérés) vs képlet 131–140 → a mért érték az irányadó; 2A+DBL=130.
+- Lencse: nylor könnyen cserélhető (él ≥~2 mm), keret nélkülinél fúrás, Trivex/PC/high-index; progresszív min. B ~28–30 mm.
+
+## Állapot
+- HTML v1: dist/laci-szemuveg.html (forrás: src/data.js + src/template.html, build: python3 src/build.py)
+- Publikálva: https://claude.ai/artifact/9Kni4ktEzXMrKA5FRqF34q (slug 4368aa6b-92a2-45ce-9eae-f6b3979c05d6, v 1796373927-2054)
+- 19 keret, 9 márka; alapsúlyokkal: MF-1320 = MF-1282 = MF-1323 (87) > MF-1304/1307 (86) > Lindberg 2525 (85)
+- Ellenőrzés: 0 konzolhiba, nincs vízszintes túlcsordulás (1440 világos/sötét, iPhone 13)
