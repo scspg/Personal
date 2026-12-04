@@ -266,3 +266,15 @@ const SHOPS = {
   mott:        { n: "Mott Optical", where: "USA", kind: "far", trust: 3.5, c: "v", note: "Csak méret- és árforrás.", u: "https://www.mottoptical.com/" },
   ashford:     { n: "Ashford", where: "USA", kind: "far", trust: 3.5, c: "v", note: "Csak méret- és árforrás.", u: "https://www.ashford.com/" }
 };
+
+// MF-1320 galéria: Glasspapa bolti fotók (col.1, 3, 4) + gyári fotók (col.2)
+const GALLERY = [
+  { c: "Silver (col.1)", buy: "https://store.shopping.yahoo.co.jp/glass-papa/masaki13201.html", stock: "raktáron", imgs: [
+    ["g1320-c1-i", "Ezüst, ferde nézet"], ["g1320-c1-2", "Szemből"], ["g1320-c1-1", "Oldalról"], ["g1320-c1-3", "Felülről – a szárak íve"],
+    ["g1320-c1-4", "Zsanér és horgos rugó"], ["g1320-c1-5", "Szár, belső oldal"], ["g1320-c1-6", "Szemöldökvonal és zsanér"], ["g1320-c1-7", "Eredeti Masaki Matsushima tok"] ] },
+  { c: "Gray (col.2)", buy: "", stock: "a Glasspapánál nincs; gyári fotók", imgs: [ ["mf1320-front", "Szürke, szemből (gyári)"], ["mf1320-side", "Szürke, oldalról (gyári)"] ] },
+  { c: "Black/Black Gradient (col.3)", buy: "https://store.shopping.yahoo.co.jp/glass-papa/masaki13203.html", stock: "raktáron", imgs: [
+    ["g1320-c3-i", "Fekete, ferde nézet"], ["g1320-c3-2", "Szemből"], ["g1320-c3-1", "Oldalról"], ["g1320-c3-3", "Felülről"], ["g1320-c3-4", "Szár részlet"] ] },
+  { c: "White/Silver (col.4)", buy: "https://store.shopping.yahoo.co.jp/glass-papa/masaki13204.html", stock: "raktáron", imgs: [
+    ["g1320-c4-i", "Fehér/ezüst, ferde nézet"], ["g1320-c4-5", "Szemből"], ["g1320-c4-6", "Ferdén"], ["g1320-c4-1", "Felülről"], ["g1320-c4-2", "Zsanér részlet"] ] }
+];
