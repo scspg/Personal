@@ -17,3 +17,18 @@
 3. Külön: csak helyben vehető (nem rendelhető) opciók.
 4. Anyag, minőség; csillagozás szempontonként + összesítő.
 5. Végtermék: időtálló HTML (linkek, képek, lényegtől a részletekig, vásárlási útmutató). Útmutató + referencia a következő üzenetben jön.
+
+## Kutatás 3 – magyar/EU kereskedők (V=látott oldal, S=keresőkivonat, I=következtetés)
+Online HU-ba:
+- Edel-Optics (edel-optics.hu, DE): HU nyelv, ingyen szállítás, 30 nap visszaküldés, Rodenstock lencse, progresszív is; Masunaga, Silhouette, Mykita, Porsche Design [V]. Trustpilot vegyes [S].
+- Sunglass Magic (sunglassmagic.hu, Gellérthegy u. 8 [S]): Cartier, Maybach, Dita [V]; egyfókuszú lencse kb. +30 000 Ft [V].
+- Optica Bassol (opticabassol.com, ES): Matsuda [S]. Visiofactory (FR): Masunaga, Matsuda, lencsekonfigurátor [V].
+- Care of Carl: Eyevan [S]. DUOS (SK/CZ): Chrome Hearts, Cartier, Maybach [V], HU szállítás ismeretlen.
+- eOptika Lindberg kategória üres [V]; Eyerim csak mainstream.
+Helyben:
+- Tipton Eyeworks, Erkel u. 6, 1092 – Masunaga (Misago, GMS 126T, Sculptor, Grace, Hadar, Aster, Monk, Wisteria) [V], Zeiss lencse+vizsgálat 20/30/45 eFt [V], +36 1 786 1080.
+- Szemes Optika, Hollán Ernő u. 2, 1136 (+Debrecen) – Chrome Hearts, Cartier, Dita, Maybach, Mykita, Kuboraum, Cutler&Gross... [V]; +36 70 881 4330.
+- EyeStyle Optika, Síp u. 7, 1075 – LINDBERG [V], OCT, szemorvos kedd; +36 70 623 5122.
+- Optic World Luxury (Mammut, MOM, BudaPart, Pólus) – Dita, Cartier [S].
+- M-Optika (Silhouette) [S], Gerber Optika Zeiss VC Váci út 81 (Lindberg?) [S].
+Masaki Matsushima: HU-ban nincs, EU hivatalos online sem; eBay ~€228–$260 [S].
