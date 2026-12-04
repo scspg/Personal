@@ -60,7 +60,7 @@ a:hover{text-decoration-color:var(--red)}
 .weights.showhint .hint{display:block}
 .rank{list-style:none;margin:0;padding:0;counter-reset:r}
 .item{border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:2em 112px minmax(0,1fr) minmax(90px,200px) 3.4em;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 4px;color:inherit;font:inherit;cursor:pointer}
+.row{display:grid;grid-template-columns:2em 112px minmax(0,1fr) minmax(90px,200px) 3.4em;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 4px;color:inherit;font:inherit;cursor:pointer;user-select:text;-webkit-user-select:text}
 .row:hover{background:var(--paper)}
 .pos{font:700 18px "Schibsted Grotesk",sans-serif;color:var(--mut);text-align:right}
 .item.top .pos{color:var(--red)}
@@ -76,6 +76,7 @@ a:hover{text-decoration-color:var(--red)}
 .tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 .t-v{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 .t-s{background:var(--warnsoft);color:var(--warn)}
+.t-new{background:var(--redsoft);color:var(--red)}
 .t-e{background:color-mix(in srgb,var(--ti) 18%,transparent);color:var(--mut)}
 .det{display:none;padding:4px 4px 22px}
 .item.open .det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
@@ -94,6 +95,7 @@ a:hover{text-decoration-color:var(--red)}
 .buy a{display:block;border:1px solid var(--line);border-radius:6px;padding:8px 10px;text-decoration:none}
 .buy a:hover{border-color:var(--red)}
 .buy small{display:block;color:var(--mut)}
+.buy .url{overflow-wrap:anywhere;font-size:13px}
 .ruler{margin-top:16px}
 .rl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .track{position:relative;height:22px}
@@ -106,6 +108,9 @@ a:hover{text-decoration-color:var(--red)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:10px}
 .sw{display:inline-block;width:18px;height:10px;border-radius:3px;vertical-align:0;margin-right:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 32px;margin-top:16px}
+.nc img{width:100%;aspect-ratio:2/1;object-fit:contain;background:#fff;border-radius:6px}
+.nc{border-top:1px solid var(--line);padding-top:12px}
+.nc p{margin:6px 0 0;font-size:15px}
 .shop{border-top:1px solid var(--line);padding:12px 0}
 .shop h3 a{text-decoration:none}
 .shop p{margin:4px 0 0;font-size:15px}
@@ -145,7 +150,7 @@ footer{font-size:14px;color:var(--mut)}
 </head>
 <body>
 <nav class="nav" aria-label="Fejezetek"><div class="in">
-<a href="#dontes">Döntés</a><a href="#kozelrol">MF-1320 képek</a><a href="#rangsor">Rangsor és súlyok</a><a href="#meret">Szélesség</a><a href="#masaki">Masaki-modellek</a><a href="#hol">Hol vegye</a><a href="#import">Japán import</a><a href="#utmutato">Útmutató</a><a href="#kerdesek">Kérdések</a><a href="#forras">Források</a>
+<a href="#dontes">Döntés</a><a href="#kozelrol">MF-1320 képek</a><a href="#ujak">Legújabbak</a><a href="#rangsor">Rangsor és súlyok</a><a href="#meret">Szélesség</a><a href="#masaki">Masaki-modellek</a><a href="#hol">Hol vegye</a><a href="#import">Japán import</a><a href="#utmutato">Útmutató</a><a href="#kerdesek">Kérdések</a><a href="#forras">Források</a>
 </div></nav>
 
 <header class="band" id="dontes"><div class="in hero">
@@ -154,7 +159,7 @@ footer{font-size:14px;color:var(--mut)}
 <h1>Az MF-1320 a régi keret méretazonos, újabb változata – Japánból kell behozni</h1>
 <div class="verdict lead">
 <p style="margin:0 0 8px"><b>Első választás:</b> Masaki Matsushima MF-1320, ugyanaz a 57□16-140 méret, mélyebb lencsével. Japánban ¥33 000, Magyarországra hozva kb. €300 lencse nélkül. Magyarországon és az EU-ban nincs forgalmazója.</p>
-<p style="margin:0 0 8px"><b>Szorosan mögötte:</b> MF-1282 (félkeretes, hosszabb, 147 mm-es szár) és MF-1323 (2026, vékony teljes keret, 58 mm). A régi MF-1278 még kapható, de fogynak a színek.</p>
+<p style="margin:0 0 8px"><b>Szorosan mögötte:</b> MF-1282 (félkeretes, hosszabb, 147 mm-es szár) és MF-1323 (2026, vékony teljes keret, 58 mm). A régi MF-1278 még kapható, de fogynak a színek. <b>Legújabb:</b> MF-1322 (2026 vol.2) – még alig kapható.</p>
 <p style="margin:0"><b>Ha itthon, próbával:</b> Lindberg (EyeStyle, Budapest VII.) vagy Silhouette XL – ezek keskenyebbek lehetnek, a szélességet próbán kell ellenőrizni.</p>
 </div>
 <div class="kpis">
@@ -176,6 +181,12 @@ footer{font-size:14px;color:var(--mut)}
 <div class="galbar"><div class="presets" id="gcols" style="margin:0"></div><div class="presets" style="margin:0"><button class="btn" type="button" id="gprev" aria-label="Előző kép">‹ Előző</button><button class="btn" type="button" id="gnext" aria-label="Következő kép">Következő ›</button></div></div>
 <div class="gal" id="gal" tabindex="0" aria-label="MF-1320 képgaléria"></div>
 <p class="small" id="gbuy" style="margin:6px 0 0"></p>
+</div></section>
+
+<section class="band" id="ujak"><div class="in">
+<h2>Van újabb az MF-1320-nál?</h2>
+<p class="mut" style="margin:0;max-width:75ch">Igen. A gyártó 2026 végén kiadta a vol.2 kollekciót (MF-1321–1323), és elindította a „Mark Five by Masaki Matsushima” vonalat (M5-001–006). Széles fejre ezek a legérdekesebbek. Az MF-1322 egyelőre alig kapható.</p>
+<div class="cols" id="newcards"></div>
 </div></section>
 
 <section class="band paper" id="rangsor"><div class="in">
@@ -371,7 +382,7 @@ function detail(f) {
   <table class="spec">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[0] === "Típus" || r[0] === "Anyag" || r[0] === "Gyártás" || r[0] === "Méret" ? esc(r[1]) : r[1]}</td></tr>`).join("")}</table>
   <ul class="pc"><li><b>Mellette:</b> ${esc(f.why)}</li><li><b>Ellene:</b> ${esc(f.con)}</li></ul></div>
   <div><h3 style="margin-bottom:8px">Csillagok szempontonként</h3><div class="stars">${CRIT.map(c => `<span>${esc(c.n)}</span><span class="st" aria-label="${f.s[c.k]} az 5-ből">${stars(f.s[c.k])}</span><span class="wv">${W[c.k]}%</span>`).join("")}</div>
-  <h3 style="margin:16px 0 0">Hol</h3><div class="buy">${f.buy.map(b => `<a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(SHOPS[b.s]?.n || b.s)}<small>${esc(b.t)}</small></a>`).join("")}
+  <h3 style="margin:16px 0 0">Hol vegye – ${f.buy.length >= 3 ? "a 3 legjobb hely" : f.buy.length === 1 ? "az egyetlen megbízható hely" : "a " + f.buy.length + " megbízható hely"}</h3><div class="buy">${f.buy.slice(0, 3).map((b, i) => `<a href="${esc(b.u)}" target="_blank" rel="noopener"><b>${i + 1}.</b> ${esc(SHOPS[b.s]?.n || b.s)} <span class="mut small">${esc(SHOPS[b.s]?.where || "")}</span><small>${esc(b.t)}</small><small class="url">${esc(b.u.replace(/^https?:\/\//, ""))}</small></a>`).join("")}
   <a href="${esc(f.off)}" target="_blank" rel="noopener">Gyártói oldal<small>${esc(f.off.replace(/^https?:\/\//, ""))}</small></a></div></div>`;
 }
 function render() {
@@ -384,12 +395,12 @@ function render() {
   $("#rank").innerHTML = list.map((x, i) => {
     const f = x.f;
     return `<li class="item${i === 0 ? " top" : ""}${open === f.id ? " open" : ""}" data-id="${f.id}">
-    <button class="row" type="button" aria-expanded="${open === f.id}">
+    <div class="row" role="button" tabindex="0" aria-expanded="${open === f.id}">
     <span class="pos">${i + 1}.</span>
     <span class="thumb${f.img ? "" : " no"}">${f.img ? `<img src="${IMG[f.img]}" alt="" loading="lazy">` : "nincs kép"}</span>
-    <span class="nm"><b>${esc(f.brand)} ${esc(f.model)}</b><span>${esc(f.type)} · ${esc(sizeTxt(f))} · ≈ €${fmt(f.price)}</span></span>
+    <span class="nm"><b>${esc(f.brand)} ${esc(f.model)}${f.isNew ? '<span class="tag t-new">2026 új</span>' : ""}</b><span>${esc(f.type)} · ${esc(sizeTxt(f))} · ≈ €${fmt(f.price)}</span></span>
     <span class="meter" aria-hidden="true"><i style="width:${(x.t / 100 * 100).toFixed(1)}%"></i></span>
-    <span class="sc">${fmt(x.t)}</span></button>
+    <span class="sc">${fmt(x.t)}</span></div>
     <div class="det">${open === f.id ? detail(f) : ""}</div></li>`;
   }).join("");
   try { localStorage.setItem("laci-w", JSON.stringify(W)); } catch (e) {}
@@ -397,7 +408,9 @@ function render() {
 $("#wrows").addEventListener("input", e => { if (e.target.type === "range") { W[e.target.id.slice(2)] = +e.target.value; render(); } });
 $("#presets").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; const p = PRESETS.find(x => x.id === b.dataset.p); CRIT.forEach(c => { W[c.k] = p.w[c.k]; $("#w-" + c.k).value = W[c.k]; }); render(); });
 $("#hintbtn").addEventListener("click", () => $("#weights").classList.toggle("showhint"));
-$("#rank").addEventListener("click", e => { const b = e.target.closest(".row"); if (!b) return; const id = b.parentElement.dataset.id; open = open === id ? null : id; render(); if (open) document.querySelector(`[data-id="${open}"]`).scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+const toggle = b => { const id = b.parentElement.dataset.id; open = open === id ? null : id; render(); if (open) document.querySelector(`[data-id="${open}"]`).scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); const r = document.querySelector(`[data-id="${id}"] .row`); if (r) r.focus({ preventScroll: true }); };
+$("#rank").addEventListener("click", e => { const b = e.target.closest(".row"); if (!b) return; if (String(getSelection()).length) return; toggle(b); });
+$("#rank").addEventListener("keydown", e => { const b = e.target.closest(".row"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(b); } });
 
 // vonalzó
 {
@@ -435,6 +448,9 @@ $("#rank").addEventListener("click", e => { const b = e.target.closest(".row"); 
   gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") { step(1); e.preventDefault(); } if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); } });
   show(0);
 }
+// legújabbak
+$("#newcards").innerHTML = FRAMES.filter(f => f.isNew).map(f => `<div class="nc"><img src="${IMG[f.img]}" alt="${esc(f.brand + " " + f.model)}" loading="lazy"><h3 style="margin-top:8px">${esc(f.model)} <span class="tag t-new">2026 új</span></h3><p class="mut">${esc(f.brand)} · ${esc(f.type)} · ${f.A}□${f.DBL}-${f.T} · B ${String(f.B).replace(".", ",")}</p><p>${esc(f.why)}</p><p class="mut">${esc(f.con)}</p><p><a href="${esc(f.buy[0].u)}" target="_blank" rel="noopener">${esc(SHOPS[f.buy[0].s]?.n || "")}: ${esc(f.buy[0].t)}</a> · <a href="${esc(f.off)}" target="_blank" rel="noopener">gyári oldal</a></p></div>`).join("")
+  + NEWEXTRA.map(x => `<div class="nc"><img src="${IMG[x.img]}" alt="${esc(x.model)}" loading="lazy"><h3 style="margin-top:8px">${esc(x.model)} <span class="tag t-new">2026 új</span></h3><p class="mut">${esc(x.size)} · ${esc(x.mat)}</p><p>${esc(x.txt)}</p><p><a href="${esc(x.off)}" target="_blank" rel="noopener">gyári oldal</a> · bolt még nem található</p></div>`).join("");
 // kalkulátor
 {
   const calc = () => {
@@ -449,7 +465,7 @@ $("#rank").addEventListener("click", e => { const b = e.target.closest(".row"); 
 }
 $("#rate").textContent = $("#rate2").textContent = `€1 = ${fmt(RATE.eur_huf, 2)} Ft = ¥${fmt(RATE.eur_jpy, 2)}, ${RATE.date}`;
 $("#mmextra").innerHTML = `<h3 style="margin-top:22px">További széles Masaki Matsushima modellek</h3><div class="scroll"><table class="cmp"><thead><tr><th>Modell</th><th>Kép</th><th>Típus</th><th>Méret</th><th>B</th><th>Ár Japánban</th><th>HU-ba hozva</th></tr></thead><tbody>` +
-  FRAMES.filter(f => f.fam === "mm" && !["mf1278", "mf1320", "mf1279"].includes(f.id)).map(f => `<tr><td><b>${esc(f.model)}</b><br><span class="mut small">${f.year}</span></td><td><img src="${IMG[f.img]}" alt="${esc(f.model)}" style="width:150px;background:#fff;border-radius:4px"></td><td>${esc(f.type)}</td><td class="n">${f.A}□${f.DBL}-${f.T}</td><td class="n">${String(f.B).replace(".", ",")}</td><td class="n"><a href="${esc(f.buy[0].u)}" target="_blank" rel="noopener">¥${fmt(f.jpy)}</a></td><td class="n">≈ €${fmt(f.price)}</td></tr>`).join("") +
+  FRAMES.filter(f => f.fam === "mm" && !f.isNew && !["mf1278", "mf1320", "mf1279"].includes(f.id)).map(f => `<tr><td><b>${esc(f.model)}</b><br><span class="mut small">${f.year}</span></td><td><img src="${IMG[f.img]}" alt="${esc(f.model)}" style="width:150px;background:#fff;border-radius:4px"></td><td>${esc(f.type)}</td><td class="n">${f.A}□${f.DBL}-${f.T}</td><td class="n">${String(f.B).replace(".", ",")}</td><td class="n"><a href="${esc(f.buy[0].u)}" target="_blank" rel="noopener">¥${fmt(f.jpy)}</a></td><td class="n">≈ €${fmt(f.price)}</td></tr>`).join("") +
   `</tbody></table></div><p class="small mut">Méretek a gyártói katalógus PDF-ekből; a 2024 vol.2 utáni PDF-ekben a méret és a modell párosítása oldalsorrendből következtetett <span class="tag t-e">becsült</span>. Még: MF-1269 (58□15-145) és MF-1272 (58□14-145) – bolt nem található.</p>`;
 $("#k-n").textContent = FRAMES.length; $("#k-b").textContent = new Set(FRAMES.map(f => f.brand)).size;
 if (innerWidth <= 860) $("#wdet").open = false;
