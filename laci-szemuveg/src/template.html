@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laci szemüvegválasztó</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE  work: döntési jegyzőkönyv egy cégvezetőnek, nyugodt, pontos
+   IDEA   az optikus mérőkártyája: a keret méreteit vonalzón mérjük a régi MF-1278-hoz
+   PICTURE élő rangsor súlycsúszkákkal + vonalzó-ábra a teljes keretszélességről
+   COLOUR fehér papír / éjjel grafit, tinta, titánszürke, japán pecsétpiros kiemelés
+   TYPE   Schibsted Grotesk címek + Source Sans 3 szöveg
+   LAYOUT laptop: cím+döntés fent, alatta [súlyok | rangsor]; telefonon egymás alatt */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131517);--paper:light-dark(#f4f4f2,#1b1e21);--ink:light-dark(#15171a,#e9ebee);--mut:light-dark(#5b626b,#a3aab3);
+--line:light-dark(#dfe1e4,#2c3136);--ti:light-dark(#7b8591,#8d97a3);--red:light-dark(#c8371e,#ff6a4d);--redsoft:light-dark(#fbe6e1,#3a1d17);
+--bar:light-dark(#2f3a46,#c9d2dc);--ok:light-dark(#1f7a4d,#5fd39a);--warn:light-dark(#9a5b00,#f0b44c);--warnsoft:light-dark(#fff2d9,#33280f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Schibsted Grotesk","Arial Narrow",system-ui,sans-serif;margin:0;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;margin-bottom:6px}
+h3{font-size:19px;font-weight:700}
+a{color:inherit;text-decoration-color:var(--ti);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.paper{background:var(--paper)}
+.lead{font-size:18px;max-width:70ch;color:var(--ink)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);max-width:none;white-space:nowrap;font-size:15px}
+.nav a{flex:none;text-decoration:none;color:var(--mut);padding:4px 0}.nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero img{width:100%;height:auto;background:#fff;border-radius:6px}
+.verdict{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:18px 0 0}
+.verdict b{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:1px solid var(--line);padding-top:8px}
+.kpi .v{font:700 26px/1.1 "Schibsted Grotesk",sans-serif;white-space:nowrap}
+.kpi .l{font-size:14px;color:var(--mut)}
+.tool{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+.weights{position:sticky;top:60px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wsum{font:700 17px "Schibsted Grotesk",sans-serif;cursor:pointer;min-height:32px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:2px 8px;align-items:center;margin:8px 0}
+.wrow label{font-size:14.5px;font-weight:600}
+.wrow output{text-align:right;font-size:14px;color:var(--mut);white-space:nowrap}
+.wrow input{grid-column:1/-1;width:100%;accent-color:var(--red);height:24px}
+.wrow .hint{grid-column:1/-1;font-size:13px;color:var(--mut);display:none}
+.weights.showhint .hint{display:block}
+.rank{list-style:none;margin:0;padding:0;counter-reset:r}
+.item{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:2em 112px minmax(0,1fr) minmax(90px,200px) 3.4em;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 4px;color:inherit;font:inherit;cursor:pointer;user-select:text;-webkit-user-select:text}
+.row:hover{background:var(--paper)}
+.pos{font:700 18px "Schibsted Grotesk",sans-serif;color:var(--mut);text-align:right}
+.item.top .pos{color:var(--red)}
+.thumb{width:112px;height:56px;background:#fff;border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.thumb img{max-width:100%;max-height:100%}
+.thumb.no{font-size:12px;color:#7b8591;text-align:center;padding:4px;border:1px dashed #c9ccd1}
+.nm b{display:block;font-size:17px;line-height:1.2}
+.nm span{font-size:14px;color:var(--mut)}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--bar);border-radius:5px;transition:width .4s}
+.item.top .meter i{background:var(--red)}
+.sc{font:700 20px "Schibsted Grotesk",sans-serif;text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.t-v{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.t-s{background:var(--warnsoft);color:var(--warn)}
+.t-new{background:var(--redsoft);color:var(--red)}
+.t-e{background:color-mix(in srgb,var(--ti) 18%,transparent);color:var(--mut)}
+.det{display:none;padding:4px 4px 22px}
+.item.open .det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.det img{width:100%;max-width:460px;background:#fff;border-radius:6px}
+.spec{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.spec th{text-align:left;font-weight:600;color:var(--mut);padding:4px 10px 4px 0;vertical-align:top;width:9.5em}
+.spec td{padding:4px 0}
+.stars{display:grid;grid-template-columns:minmax(0,1fr) auto 2.6em;gap:4px 10px;align-items:center;font-size:15px}
+.st{color:var(--red);letter-spacing:1px;white-space:nowrap;font-size:16px}
+.st .off{color:var(--line)}
+.half{background:linear-gradient(90deg,var(--red) 50%,var(--line) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wv{font-size:13px;color:var(--mut);text-align:right}
+.pc{margin:10px 0 0;padding-left:18px}
+.pc li{margin:3px 0}
+.buy{margin-top:10px;display:grid;gap:6px}
+.buy a{display:block;border:1px solid var(--line);border-radius:6px;padding:8px 10px;text-decoration:none}
+.buy a:hover{border-color:var(--red)}
+.buy small{display:block;color:var(--mut)}
+.buy .url{overflow-wrap:anywhere;font-size:13px}
+.ruler{margin-top:16px}
+.rl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.track{position:relative;height:22px}
+.track .ref{position:absolute;top:0;bottom:0;background:var(--redsoft);border-left:1px solid var(--red);border-right:1px solid var(--red)}
+.track .b{position:absolute;top:6px;height:10px;background:var(--bar);border-radius:5px}
+.track .b.est{background:repeating-linear-gradient(90deg,var(--ti) 0 4px,transparent 4px 7px)}
+.axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:12px;font-size:13px;color:var(--mut)}
+.axis .ticks{position:relative;height:18px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:10px}
+.sw{display:inline-block;width:18px;height:10px;border-radius:3px;vertical-align:0;margin-right:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 32px;margin-top:16px}
+.nc img{width:100%;aspect-ratio:2/1;object-fit:contain;background:#fff;border-radius:6px}
+.nc{border-top:1px solid var(--line);padding-top:12px}
+.nc p{margin:6px 0 0;font-size:15px}
+.shop{border-top:1px solid var(--line);padding:12px 0}
+.shop h3 a{text-decoration:none}
+.shop p{margin:4px 0 0;font-size:15px}
+.scroll{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;min-width:620px;font-size:15px;margin-top:14px}
+.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-family:"Schibsted Grotesk",sans-serif;font-size:16px}
+.cmp td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px 40px}
+.guide section{border-top:2px solid var(--ink);padding-top:10px}
+.guide ul,.guide ol{padding-left:20px;margin:8px 0}
+.guide li{margin:5px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:10px}
+.calc label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.calc input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.calcout{font:700 24px "Schibsted Grotesk",sans-serif;margin-top:10px}
+.mm{display:block;width:100%;max-width:520px;height:auto;margin:10px 0}
+.mm text{font:600 13px "Source Sans 3",sans-serif;fill:var(--ink)}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:12px}
+.gal figure{flex:none;width:min(78%,560px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border-radius:6px;display:block}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+.galbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+@media(max-width:600px){.gal figure{width:86%}}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.tool{grid-template-columns:1fr}.weights{position:static}.item.open .det{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .row{grid-template-columns:1.6em 84px minmax(0,1fr) 3em;gap:10px}
+ .row .meter{grid-column:2/-1;grid-row:2}
+ .thumb{width:84px;height:44px}
+ .rl,.axis{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em;gap:8px;font-size:14px}
+ .wrow{grid-template-columns:minmax(0,1fr) 3em}
+}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Fejezetek"><div class="in">
+<a href="#dontes">Döntés</a><a href="#kozelrol">MF-1320 képek</a><a href="#ujak">Legújabbak</a><a href="#rangsor">Rangsor és súlyok</a><a href="#meret">Szélesség</a><a href="#masaki">Masaki-modellek</a><a href="#hol">Hol vegye</a><a href="#import">Japán import</a><a href="#utmutato">Útmutató</a><a href="#kerdesek">Kérdések</a><a href="#forras">Források</a>
+</div></nav>
+
+<header class="band" id="dontes"><div class="in hero">
+<div>
+<p class="mut small" style="margin:0 0 8px">Laci szemüvegválasztó · kutatás: 2026. december 4.</p>
+<h1>Az MF-1320 a régi keret méretazonos, újabb változata – külföldről kell rendelni</h1>
+<div class="verdict lead">
+<p style="margin:0 0 8px"><b>Első választás:</b> Masaki Matsushima MF-1320, ugyanaz a 57□16-140 méret, mélyebb lencsével. Japánban ¥33 000 (Glasspapa, közvetítővel), Magyarországra hozva kb. €300 lencse nélkül; vagy közvetítő nélkül a kanadai hivatalos forgalmazótól (Ottika, kb. $331 + vám, áfa). Magyarországon és az EU-ban nincs forgalmazója.</p>
+<p style="margin:0 0 8px"><b>Pontszámban egy hajszállal előtte:</b> MF-1282 – ugyanez a félkeretes fazon, de hosszabb, 147 mm-es szárral, és az Ottikától közvetítő nélkül rendelhető. <b>Mögöttük:</b> MF-1323 (2026, vékony teljes keret, 58 mm). A régi MF-1278 még kapható, de fogynak a színek. <b>Legújabb:</b> MF-1322 (2026 vol.2) – még alig kapható.</p>
+<p style="margin:0"><b>Ha itthon, próbával:</b> Lindberg (EyeStyle, Budapest VII.) vagy Silhouette XL – ezek keskenyebbek lehetnek, a szélességet próbán kell ellenőrizni.</p>
+</div>
+<div class="kpis">
+<div class="kpi"><div class="v">57□16-140</div><div class="l">régi méret (lencse □ híd – szár)</div></div>
+<div class="kpi"><div class="v">≈ 150 mm</div><div class="l">régi keret teljes szélessége</div></div>
+<div class="kpi"><div class="v" id="k-n">13</div><div class="l">vizsgált keret, <span id="k-b">9</span> márka</div></div>
+<div class="kpi"><div class="v">0</div><div class="l">magyar Masaki-forgalmazó</div></div>
+</div>
+</div>
+<figure style="margin:0">
+<img src="{{IMG:mf1320-front}}" alt="Masaki Matsushima MF-1320, col.2 szürke, szemből">
+<figcaption class="small mut" style="margin-top:6px">MF-1320 col.2 (Gray) – gyári fotó. Félkeretes titán, alul damil (nylor) tartja a lencsét.</figcaption>
+</figure>
+</div></header>
+
+<section class="band paper" id="kozelrol"><div class="in">
+<h2>MF-1320 közelről, színenként</h2>
+<p class="mut" style="margin:0;max-width:75ch">A Glasspapa bolt saját fotói (col.1, 3, 4) és a gyári képek (col.2). Mind a négy szín titánból készül, félkeretes; a szemöldökrész és a szár színe adja a karaktert. A Gray/Navy-hoz szokott szemnek a Gray (col.2) vagy a Black (col.3) a legközelebbi.</p>
+<div class="galbar"><div class="presets" id="gcols" style="margin:0"></div><div class="presets" style="margin:0"><button class="btn" type="button" id="gprev" aria-label="Előző kép">‹ Előző</button><button class="btn" type="button" id="gnext" aria-label="Következő kép">Következő ›</button></div></div>
+<div class="gal" id="gal" tabindex="0" aria-label="MF-1320 képgaléria"></div>
+<p class="small" id="gbuy" style="margin:6px 0 0"></p>
+</div></section>
+
+<section class="band" id="ujak"><div class="in">
+<h2>Van újabb az MF-1320-nál?</h2>
+<p class="mut" style="margin:0;max-width:75ch">Igen. A gyártó 2026 végén kiadta a vol.2 kollekciót (MF-1321–1323), és elindította a „Mark Five by Masaki Matsushima” vonalat (M5-001–006). Széles fejre ezek a legérdekesebbek. Az MF-1322 egyelőre alig kapható.</p>
+<div class="cols" id="newcards"></div>
+</div></section>
+
+<section class="band paper" id="rangsor"><div class="in">
+<h2>Rangsor – a súlyokat Ti állítjátok</h2>
+<p class="mut" style="margin:0;max-width:75ch">Minden keret 1–5 csillagot kap kilenc szempontból. Az összpontszám a csillagok súlyozott átlaga 100-as skálán. A csillagok a kutatott tényekre épülő saját értékelések; az árpontszám az árból számolódik. Kattintson egy sorra a részletekért.</p>
+<div class="tool">
+<aside class="weights" id="weights" aria-label="Súlyok">
+<details id="wdet" open><summary class="wsum">Súlyok beállítása</summary>
+<div class="presets" id="presets" style="margin-top:10px"></div>
+<div id="wrows"></div>
+<p class="small mut" style="margin:10px 0 0">Súlyok összege: <b id="wsum">100</b> – nem kell 100-nak lennie, arányosan számol.
+<button class="btn" id="hintbtn" type="button" style="margin-top:8px">Mit jelent egy-egy szempont?</button></p></details>
+</aside>
+<div><ol class="rank" id="rank"></ol>
+<p class="small mut">Címkék: <span class="tag t-v">ellenőrzött</span> forrásoldalon látott adat · <span class="tag t-s">kivonat</span> keresőből, az oldal nem nyílt meg · <span class="tag t-e">becsült</span> számolt vagy szakmai becslés.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="meret"><div class="in">
+<h2>Teljes keretszélesség a régi kerethez mérve</h2>
+<p class="mut" style="margin:0;max-width:75ch">A piros sáv a régi MF-1278 és az MF-1320 szélessége (150–152 mm). Teli csík: a gyártó vagy bolt által mért szélesség. Szaggatott: becslés a lencse- és hídméretből (2 × lencse + híd + a széli rész: Masakinál a mért típusok alapján kb. 19 mm, keret nélkülinél kb. 4 mm, egyébként kb. 12 mm). A jobb oldali szám a szárhossz.</p>
+<div class="ruler" id="ruler"></div>
+<div class="legend"><span><i class="sw" style="background:var(--bar)"></i>mért teljes szélesség</span><span><i class="sw" style="background:repeating-linear-gradient(90deg,var(--ti) 0 4px,transparent 4px 7px)"></i>becsült</span><span><i class="sw" style="background:var(--redsoft);border:1px solid var(--red)"></i>régi keret, 150–152 mm</span></div>
+</div></section>
+
+<section class="band paper" id="masaki"><div class="in">
+<h2>A három Masaki Matsushima egymás mellett</h2>
+<p class="mut" style="margin:0;max-width:75ch">Az MF-1320-at a gyártó nem nevezi utódnak, de méretre azonos, anyagában ugyanaz; mélyebb lencse, más rugós szárkialakítás, 2026-os kollekció.</p>
+<div class="scroll"><table class="cmp">
+<thead><tr><th></th><th>MF-1278 (régi)</th><th>MF-1320 (Laci jelöltje)</th><th>MF-1279 (testvér)</th></tr></thead>
+<tbody>
+<tr><th>Kép</th><td><img src="{{IMG:mf1278-front}}" alt="MF-1278" style="width:100%;max-width:220px;background:#fff;border-radius:4px"></td><td><img src="{{IMG:mf1320-front}}" alt="MF-1320" style="width:100%;max-width:220px;background:#fff;border-radius:4px"></td><td><img src="{{IMG:mf1279-front}}" alt="MF-1279" style="width:100%;max-width:220px;background:#fff;border-radius:4px"></td></tr>
+<tr><th>Kollekció</th><td>2023</td><td>2026</td><td>2023</td></tr>
+<tr><th>Méret</th><td class="n">57□16-140</td><td class="n">57□16-140</td><td class="n">57□17-148</td></tr>
+<tr><th>Lencsemagasság (B)</th><td class="n">33,8 mm</td><td class="n">35,1 mm</td><td class="n">33,4 mm</td></tr>
+<tr><th>Teljes szélesség</th><td class="n">≈ 150 mm</td><td class="n">≈ 152 mm</td><td>nem közölt</td></tr>
+<tr><th>Anyag</th><td>Titán, β-titán</td><td>Titán, β-titán</td><td>Titán, β-titán, CP (műanyag betét)</td></tr>
+<tr><th>Színek</th><td>Champagne/Black, Silver, Gray/Navy, Light Gray/Black, Silver Gray/Navy</td><td>Silver, Gray, Black/Black Gradient, White/Silver</td><td>Silver, Matte Dark Gray/Red, Black (Red), Blue Mist/White Pearl</td></tr>
+<tr><th>Ár Japánban</th><td class="n">¥24 200 ≈ €139</td><td class="n">¥33 000 ≈ €190</td><td class="n">¥23 100, elfogyott</td></tr>
+<tr><th>Hivatalos oldal</th><td><a href="https://masaki-matsushima.jp/products/mf1278/">masaki-matsushima.jp</a></td><td><a href="https://masaki-matsushima.jp/products/mf1320/">masaki-matsushima.jp</a></td><td><a href="https://masaki-matsushima.jp/products/mf1279/">masaki-matsushima.jp</a></td></tr>
+</tbody></table></div>
+<p class="small mut">Gyártó: SUNREEVE Co., Ltd., Japán. Árak: Glasspapa, 2026. december; árfolyam: <span id="rate"></span>.</p>
+<div id="mmextra"></div>
+</div></section>
+
+<section class="band" id="hol"><div class="in">
+<h2>Hol lehet megvenni</h2>
+<p class="mut" style="margin:0;max-width:75ch">Megbízhatósági csillag: cégadatok, értékelések, hivatalos márkakereskedői státusz alapján. A márkák boltkeresői innen nem voltak elérhetők, ezért a „hivatalos kereskedő” státuszt egyik magyar boltnál sem tudtuk igazolni.</p>
+<div class="cols">
+<div><h3>Rendelhető Magyarországra</h3><div id="s-online"></div></div>
+<div><h3>Csak személyesen, helyben</h3><div id="s-local"></div></div>
+<div><h3>Japán boltok (közvetítővel)</h3><div id="s-jp"></div>
+<h3 style="margin-top:18px">Kerülendő</h3>
+<div class="shop"><p><b>Sachiko Optical (Tajvan)</b> – MF-1320-at kínál féláron „hivatalos” címkével, de az elérhetőségek helyén „XX” áll. <span class="tag t-v">ellenőrzött</span></p></div>
+<div class="shop"><p><b>eBay magánárusok</b> – a Masaki-t $230–350 között árulják, többnyire drágábban, mint Japánban; garancia nincs, a hamisítás veszélye nagyobb.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band paper" id="import"><div class="in">
+<h2>Japánból rendelés: lépések és teljes költség</h2>
+<div class="cols" style="margin-top:6px">
+<div>
+<ol style="padding-left:20px;margin:0">
+<li>A Glasspapa oldalán válassza ki a modellt és a színt (col. szám).</li>
+<li>Az oldalon lévő <b>Buyee</b> gombbal (vagy a <b>ZenMarket</b> közvetítővel, tételenként kb. ¥500) a japán közvetítő megveszi, japán raktárba hozza, és nemzetközi futárral (EMS/DHL) küldi tovább.</li>
+<li>Itthon a futár vámkezel: vám (fémkeret 2,2%; 150 € alatt egységes kb. 3 €) és 27% áfa az ár + szállítás összegére, plusz kezelési díj.</li>
+<li>A keret „demo” lencsével érkezik. A végleges lencsét itthoni optikus teszi bele – előre kérdezze meg, vállal-e hozott keretet (a legtöbb igen, díj ellenében).</li>
+</ol>
+<p class="small mut">EU–Japán megállapodás szerint származási nyilatkozattal a vám 0% lehet, de közvetítőn át vásárolt csomag ritkán kap ilyet. <span class="tag t-e">becsült</span></p>
+</div>
+<div class="card">
+<h3>Kalkulátor</h3>
+<div class="calc">
+<label for="c-jpy">Ár jenben<input id="c-jpy" type="number" inputmode="numeric" value="33000" min="0" step="100"></label>
+<label for="c-ship">Közvetítő + posta (€)<input id="c-ship" type="number" inputmode="decimal" value="40" min="0"></label>
+<label for="c-fee">Futár vámkezelés (€)<input id="c-fee" type="number" inputmode="decimal" value="10" min="0"></label>
+</div>
+<div class="calcout" id="c-out"></div>
+<p class="small mut" id="c-detail" style="margin:4px 0 0"></p>
+<div class="presets" style="margin-top:8px"><button class="btn" type="button" data-jpy="33000">MF-1320</button><button class="btn" type="button" data-jpy="24200">MF-1278</button><button class="btn" type="button" data-jpy="39800">MF-1278 lencsével</button></div>
+<p class="small mut" style="margin:6px 0 0">Közvetítő + posta és futárdíj: becslés, a Buyee aktuális díjai szerint változik.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="utmutato"><div class="in">
+<h2>Útmutató: így válasszon keretet bármikor később</h2>
+<div class="guide" style="margin-top:12px">
+<section><h3>A szám a szár belső oldalán</h3>
+<svg class="mm" viewBox="0 0 520 150" role="img" aria-label="Keretméretek: A lencseszélesség, DBL hídszélesség, B lencsemagasság, W teljes szélesség">
+<g fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)">
+<path d="M40 40 Q40 30 50 30 H230 Q240 30 240 40 V95 Q240 110 225 110 H60 Q40 110 40 95 Z"/>
+<path d="M280 40 Q280 30 290 30 H470 Q480 30 480 40 V95 Q480 110 465 110 H295 Q280 110 280 95 Z"/>
+<path d="M240 45 Q260 35 280 45"/><path d="M20 40 H40 M480 40 H500"/></g>
+<g stroke="var(--red)" stroke-width="1.5"><path d="M40 122 H240"/><path d="M240 122 H280"/><path d="M252 30 V110" stroke-dasharray="3 3"/><path d="M20 140 H500"/></g>
+<text x="125" y="136" text-anchor="middle">A = 57 (lencse)</text><text x="300" y="136">DBL = 16</text><text x="190" y="74">B = 33,8</text><text x="20" y="22">W ≈ 150 mm teljes szélesség (szélső pontok)</text>
+</svg>
+<ul>
+<li><b>57□16-140</b>: lencseszélesség – orrhíd – szárhossz, mm-ben. A „B” a lencse magassága.</li>
+<li>A teljes szélesség (W) a legfontosabb szám széles fejnél, de ritkán írják ki: kb. 2 × lencse + híd + 8–20 mm. Ha a bolt közli, az a mérvadó.</li>
+<li>Laci referenciája: <b>W ≈ 150 mm, szár 140 mm</b>. Keressen 148–155 mm közötti szélességet és 145–150 mm-es szárat.</li>
+</ul></section>
+<section><h3>Széles fejre – próbánál</h3>
+<ul>
+<li>A szárak ne nyomják a halántékot; a keret elejétől egyenesen menjenek hátra, ne széttárva.</li>
+<li>A szár hajlata közvetlenül a fül mögött legyen; ha előtte hajlik, rövid a szár.</li>
+<li>Fej előrehajtásra ne csússzon le; egész nap ne hagyjon nyomot az orron.</li>
+<li>β-titán szár és rugós zsanér rugalmas, de a túl keskeny elejét nem pótolja.</li>
+<li>A pupilla a lencse közepe táján legyen; nagyon nagy lencsénél erős dioptria esetén vastagabb a lencse széle.</li>
+</ul></section>
+<section><h3>Lencse és cserélhetőség</h3>
+<ul>
+<li><b>Félkeretes (nylor)</b>: bármely jó optikus cserél bele lencsét, a damil cserélhető. A lencse széle legyen legalább kb. 2 mm (horony miatt).</li>
+<li><b>Keret nélküli (fúrt)</b>: cserélhető, de fúrni kell, a márka sablonjával. Anyag: Trivex, polikarbonát vagy nagy törésmutatójú (1,67) – sima CR-39 repedhet a furatnál.</li>
+<li><b>Progresszív lencse</b>: legalább 30 mm magas lencse kell (rövid kialakítással 26–28 mm). A Masaki 33,8–35,1 mm-e jó.</li>
+<li>A lencse ugyanakkora döntés, mint a keret: Zeiss, Rodenstock, Hoya, Essilor prémium vonalai, tükröződésmentes réteggel.</li>
+</ul></section>
+<section><h3>Prémium jelek, hamisítvány-szűrés</h3>
+<ul>
+<li>„TITANIUM” vagy „β-Ti” beütés, modellszám, szín (col.) és méret a szár belső oldalán; „MADE IN JAPAN”.</li>
+<li>Japán prémium gyártás: Szabae (Fukui) – Masunaga, Kazuo Kawasaki, Masaki Matsushima.</li>
+<li>Eredeti tok, tisztítókendő, a bolt valós cégadatokkal.</li>
+<li>Gyanús: a japán árnál jóval olcsóbb ajánlat, hiányzó cégadat, csak katalógusfotó, „XX”-szel kitöltött elérhetőség.</li>
+</ul></section>
+<section><h3>Hol keressen legközelebb</h3>
+<ul>
+<li>Új Masaki-modellek: <a href="https://masaki-matsushima.jp/">masaki-matsushima.jp</a> (évente új kollekció, a modellszám nő).</li>
+<li>Japán boltokban keresés: „マサキマツシマ MF-” és a modellszám; „大きいサイズ” = nagy méret.</li>
+<li>Széles keretek gyári W-adattal: <a href="https://www.blackfin.eu/">Blackfin</a>; méretre: <a href="https://lindberg.com/">Lindberg</a>; XL méret: <a href="https://www.silhouette.com/">Silhouette</a>.</li>
+<li>Budapesten japán prémiumra: <a href="https://tiptoneyeworks.com/">Tipton Eyeworks</a>; Lindbergre: <a href="https://www.eyestyle.hu/">EyeStyle</a>.</li>
+</ul></section>
+<section><h3>Kérdések az optikusnak</h3>
+<ol>
+<li>Vállal-e hozott (külföldről vett) keretet lencsézésre, mennyiért?</li>
+<li>Milyen lencsét ajánl ehhez a kerethez és ehhez a dioptriához, milyen vékonyítással?</li>
+<li>Meg tudja-e rendelni a márkát a hazai vagy európai forgalmazótól, és mennyi idő?</li>
+<li>Ha eltörik a szár vagy a damil, hol javítják, van-e alkatrész?</li>
+<li>Mekkora a teljes keretszélesség (W)? Le tudja-e mérni?</li>
+</ol></section>
+</div>
+</div></section>
+
+<section class="band paper" id="kerdesek"><div class="in">
+<h2>Lacitól még kérdezendő</h2>
+<ol style="max-width:75ch;padding-left:20px">
+<li>Progresszív (multifokális) vagy egyfókuszú lencsét hord? Ettől függ a szükséges lencsemagasság.</li>
+<li>Mekkora a dioptriája? Erős dioptriánál a teljes keret elrejti a vastag lencseélt.</li>
+<li>Mit ért cserélhető lencsén: hogy bármely optikus új lencsét tehessen bele, vagy hogy a lencse formáját is szabadon változtathassa?</li>
+<li>A 140 mm-es szár kényelmes volt, vagy szorított, rövid volt? (Ha rövid: MF-1279, Lindberg, Blackfin – 148–155 mm.)</li>
+<li>Kedvenc szín, és van-e fémérzékenysége (akkor csak tiszta titán)?</li>
+</ol>
+</div></section>
+
+<footer class="band" id="forras"><div class="in">
+<h2 style="font-size:22px">Források és módszer</h2>
+<p>Kutatás 2026. december 4-én: gyártói oldalak (masaki-matsushima.jp, blackfin.eu, orgreenoptics.com, silhouette.com), japán boltok (Glasspapa, Megane Style), magyar optikák honlapjai, külföldi webshopok. Árfolyam: <span id="rate2"></span>. Az árak változnak; a linkek a forrást mutatják. A csillagok saját értékelések, nem a gyártó adatai. A Lindberg, Ørgreen és Blackfin boltkeresője innen nem volt elérhető – a hivatalos kereskedői státuszt böngészőben érdemes megnézni.</p>
+<p>A fotók a gyártók, illetve a jelölt boltok termékképei, tájékoztató célra.</p>
+</div></footer>
+
+<script>
+{{DATA}}
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const IMG = {{IMGMAP}};
+const fmt = (n, d = 0) => n.toLocaleString("hu-HU", { maximumFractionDigits: d, minimumFractionDigits: d });
+const huf = e => fmt(Math.round(e * RATE.eur_huf / 1000) * 1000) + " Ft";
+const TAG = { v: '<span class="tag t-v">ellenőrzött</span>', s: '<span class="tag t-s">kivonat</span>', e: '<span class="tag t-e">becsült</span>' };
+const priceScore = p => Math.max(1, Math.min(5, 5 - 4 * Math.log(p / 250) / Math.log(1600 / 250)));
+const landed = (jpy, ship = 40, fee = 10) => { const eur = jpy / RATE.eur_jpy, duty = eur <= 150 ? 3 : (eur + ship) * 0.022, vat = (eur + ship + duty) * 0.27; return { eur, ship, duty, vat, fee, tot: eur + ship + duty + vat + fee }; };
+FRAMES.forEach(f => { if (f.jpy) f.price = Math.round(landed(f.jpy).tot); f.s.price = Math.round(priceScore(f.price) * 2) / 2; });
+let W = {};
+try { W = JSON.parse(localStorage.getItem("laci-w") || "null") || {}; } catch (e) { W = {}; }
+CRIT.forEach(c => { if (typeof W[c.k] !== "number") W[c.k] = c.w; });
+let open = null;
+
+const stars = v => { let h = ""; for (let i = 1; i <= 5; i++) h += v >= i ? "★" : v >= i - .5 ? '<span class="half">★</span>' : '<span class="off">★</span>'; return h; };
+const total = f => { let s = 0, w = 0; CRIT.forEach(c => { s += W[c.k] * f.s[c.k]; w += W[c.k]; }); return w ? s / w * 20 : 0; };
+
+$("#presets").innerHTML = PRESETS.map(p => `<button class="btn" type="button" data-p="${p.id}">${esc(p.n)}</button>`).join("");
+$("#wrows").innerHTML = CRIT.map(c => `<div class="wrow"><label for="w-${c.k}">${esc(c.n)}</label><output id="o-${c.k}"></output><input type="range" id="w-${c.k}" min="0" max="40" step="1" value="${W[c.k]}"><div class="hint">${esc(c.d)}</div></div>`).join("");
+
+function sizeTxt(f) { return !f.A ? "méretre választható" : f.DBL ? `${f.A}□${f.DBL}-${f.T}` : `lencse ${f.A} · szár ${f.T}`; }
+function detail(f) {
+  const img = f.img ? `<img src="${IMG[f.img]}" alt="${esc(f.brand + " " + f.model)}" loading="lazy">` : `<div class="thumb no" style="width:100%;height:120px">Nincs ellenőrzött termékkép</div>`;
+  const rows = [["Típus", f.type], ["Anyag", f.mat], ["Gyártás", f.origin], ["Méret", sizeTxt(f) + (f.B ? ` · B ${String(f.B).replace(".", ",")} mm` : "")],
+    ["Teljes szélesség", (f.W ? f.W + " mm " : "") + TAG[f.Wc] + " " + esc(f.Wsrc)], ["Színek", esc(f.colors)], ["Ár", esc(f.priceTxt) + " " + TAG[f.pc] + (f.jpy ? `<br>≈ €${fmt(f.jpy / RATE.eur_jpy)} Japánban; Magyarországra hozva ≈ <b>€${fmt(f.price)}</b> ${TAG.e}` : "") + `<br><span class="mut">≈ ${huf(f.price)} keret, lencse nélkül</span>`]];
+  if (f.weight) rows.splice(4, 0, ["Tömeg", f.weight + " g"]);
+  return `<div>${img}
+  <table class="spec">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[0] === "Típus" || r[0] === "Anyag" || r[0] === "Gyártás" || r[0] === "Méret" ? esc(r[1]) : r[1]}</td></tr>`).join("")}</table>
+  <ul class="pc"><li><b>Mellette:</b> ${esc(f.why)}</li><li><b>Ellene:</b> ${esc(f.con)}</li></ul></div>
+  <div><h3 style="margin-bottom:8px">Csillagok szempontonként</h3><div class="stars">${CRIT.map(c => `<span>${esc(c.n)}</span><span class="st" aria-label="${f.s[c.k]} az 5-ből">${stars(f.s[c.k])}</span><span class="wv">${W[c.k]}%</span>`).join("")}</div>
+  <h3 style="margin:16px 0 0">Hol vegye – ${f.buy.length >= 3 ? "a 3 legjobb hely" : f.buy.length === 1 ? "az egyetlen megbízható hely" : "a " + f.buy.length + " megbízható hely"}</h3><div class="buy">${f.buy.slice(0, 3).map((b, i) => `<a href="${esc(b.u)}" target="_blank" rel="noopener"><b>${i + 1}.</b> ${esc(SHOPS[b.s]?.n || b.s)} <span class="mut small">${esc(SHOPS[b.s]?.where || "")}</span><small>${esc(b.t)}</small><small class="url">${esc(b.u.replace(/^https?:\/\//, ""))}</small></a>`).join("")}
+  <a href="${esc(f.off)}" target="_blank" rel="noopener">Gyártói oldal<small>${esc(f.off.replace(/^https?:\/\//, ""))}</small></a></div></div>`;
+}
+function render() {
+  let sum = 0;
+  CRIT.forEach(c => { $("#o-" + c.k).textContent = W[c.k]; sum += W[c.k]; });
+  $("#wsum").textContent = sum;
+  document.querySelectorAll("#presets .btn").forEach(b => { const p = PRESETS.find(x => x.id === b.dataset.p); b.setAttribute("aria-pressed", CRIT.every(c => p.w[c.k] === W[c.k])); });
+  const list = FRAMES.map(f => ({ f, t: total(f) })).sort((a, b) => b.t - a.t);
+  const max = list[0].t || 1;
+  $("#rank").innerHTML = list.map((x, i) => {
+    const f = x.f;
+    return `<li class="item${i === 0 ? " top" : ""}${open === f.id ? " open" : ""}" data-id="${f.id}">
+    <div class="row" role="button" tabindex="0" aria-expanded="${open === f.id}">
+    <span class="pos">${i + 1}.</span>
+    <span class="thumb${f.img ? "" : " no"}">${f.img ? `<img src="${IMG[f.img]}" alt="" loading="lazy">` : "nincs kép"}</span>
+    <span class="nm"><b>${esc(f.brand)} ${esc(f.model)}${f.isNew ? '<span class="tag t-new">2026 új</span>' : ""}</b><span>${esc(f.type)} · ${esc(sizeTxt(f))} · ≈ €${fmt(f.price)}</span></span>
+    <span class="meter" aria-hidden="true"><i style="width:${(x.t / 100 * 100).toFixed(1)}%"></i></span>
+    <span class="sc">${fmt(x.t)}</span></div>
+    <div class="det">${open === f.id ? detail(f) : ""}</div></li>`;
+  }).join("");
+  try { localStorage.setItem("laci-w", JSON.stringify(W)); } catch (e) {}
+}
+$("#wrows").addEventListener("input", e => { if (e.target.type === "range") { W[e.target.id.slice(2)] = +e.target.value; render(); } });
+$("#presets").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; const p = PRESETS.find(x => x.id === b.dataset.p); CRIT.forEach(c => { W[c.k] = p.w[c.k]; $("#w-" + c.k).value = W[c.k]; }); render(); });
+$("#hintbtn").addEventListener("click", () => $("#weights").classList.toggle("showhint"));
+const toggle = b => { const id = b.parentElement.dataset.id; open = open === id ? null : id; render(); if (open) document.querySelector(`[data-id="${open}"]`).scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); const r = document.querySelector(`[data-id="${id}"] .row`); if (r) r.focus({ preventScroll: true }); };
+$("#rank").addEventListener("click", e => { const b = e.target.closest(".row"); if (!b) return; if (String(getSelection()).length) return; toggle(b); });
+$("#rank").addEventListener("keydown", e => { const b = e.target.closest(".row"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(b); } });
+
+// vonalzó
+{
+  const lo = 128, hi = 162, pct = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
+  const rows = FRAMES.map(f => { const est = !f.W; const add = f.Wadd ?? (f.fam === "mm" ? 19 : 12); const w = f.W || (f.A && f.DBL ? 2 * f.A + f.DBL + add : null); return { f, w, est }; }).filter(r => r.w).sort((a, b) => b.w - a.w);
+  const ticks = [130, 135, 140, 145, 150, 155, 160];
+  $("#ruler").innerHTML = rows.map(r => `<div class="rl"><span>${esc(r.f.brand.replace(" (Masunaga)", ""))} ${esc(r.f.model)}</span>
+   <span class="track" role="img" aria-label="${r.est ? "becsült " : ""}${r.w} mm"><span class="ref" style="left:${pct(150)}%;width:${pct(152) - pct(150)}%"></span><span class="b${r.est ? " est" : ""}" style="left:0;width:${pct(r.w)}%"></span></span>
+   <span class="small" style="white-space:nowrap">${r.est ? "~" : ""}${r.w} · ${r.f.T ?? "–"}</span></div>`).join("")
+   + `<div class="axis"><span>mm (szélesség · szár)</span><span class="ticks">${ticks.map(t => `<span style="left:${pct(t)}%">${t}</span>`).join("")}</span><span></span></div>`;
+}
+
+// shops
+{
+  const card = s => `<div class="shop"><h3 style="font-size:17px"><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a> <span class="st" aria-label="megbízhatóság ${s.trust} az 5-ből" style="font-size:14px">${stars(s.trust)}</span>${TAG[s.c]}</h3><p class="mut">${esc(s.where)}</p><p>${esc(s.note)}</p></div>`;
+  const by = k => Object.values(SHOPS).filter(s => s.kind === k);
+  $("#s-online").innerHTML = by("online").map(card).join("") + `<div class="shop"><p class="mut small">Továbbá EU-s japánspecialisták: <a href="https://www.visiofactory.com/en/eyeglasses/masunaga/">Visiofactory</a> (Franciaország, Masunaga, Matsuda, lencsével; magyar szállítás megerősítendő), <a href="https://www.opticabassol.com/">Optica Bassol</a> (Spanyolország, Matsuda).</p></div>`;
+  $("#s-local").innerHTML = by("local").map(card).join("") + `<div class="shop"><p class="mut small">Megerősítendő: Gerber Optika (Zeiss Vision Center, Váci út 81 – Lindberg?), M-Optika (XVII. ker. – Silhouette).</p></div>`;
+  $("#s-jp").innerHTML = by("jp").map(card).join("") + by("far").filter(s => s.n === "Ottika").map(card).join("");
+}
+
+// galéria
+{
+  let gi = 0;
+  const gal = $("#gal");
+  const show = i => { gi = i; const g = GALLERY[i];
+    gal.innerHTML = g.imgs.map(([k, t]) => `<figure><img src="${IMG[k]}" alt="MF-1320 ${esc(g.c)}: ${esc(t)}" loading="lazy"><figcaption>${esc(t)}</figcaption></figure>`).join("");
+    gal.scrollLeft = 0;
+    $("#gbuy").innerHTML = g.buy ? `${esc(g.c)}: ${esc(g.stock)} – <a href="${esc(g.buy)}" target="_blank" rel="noopener">megnyitás a Glasspapánál</a>` : `${esc(g.c)}: ${esc(g.stock)}`;
+    document.querySelectorAll("#gcols .btn").forEach((b, j) => b.setAttribute("aria-pressed", j === i)); };
+  $("#gcols").innerHTML = GALLERY.map((g, i) => `<button class="btn" type="button" data-g="${i}">${esc(g.c)}</button>`).join("");
+  $("#gcols").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) show(+b.dataset.g); });
+  const step = d => { const f = gal.querySelector("figure"); if (f) gal.scrollBy({ left: d * (f.offsetWidth + 12), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  $("#gprev").addEventListener("click", () => step(-1)); $("#gnext").addEventListener("click", () => step(1));
+  gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") { step(1); e.preventDefault(); } if (e.key === "ArrowLeft") { step(-1); e.preventDefault(); } });
+  show(0);
+}
+// legújabbak
+$("#newcards").innerHTML = FRAMES.filter(f => f.isNew).map(f => `<div class="nc"><img src="${IMG[f.img]}" alt="${esc(f.brand + " " + f.model)}" loading="lazy"><h3 style="margin-top:8px">${esc(f.model)} <span class="tag t-new">2026 új</span></h3><p class="mut">${esc(f.brand)} · ${esc(f.type)} · ${f.A}□${f.DBL}-${f.T} · B ${String(f.B).replace(".", ",")}</p><p>${esc(f.why)}</p><p class="mut">${esc(f.con)}</p><p><a href="${esc(f.buy[0].u)}" target="_blank" rel="noopener">${esc(SHOPS[f.buy[0].s]?.n || "")}: ${esc(f.buy[0].t)}</a> · <a href="${esc(f.off)}" target="_blank" rel="noopener">gyári oldal</a></p></div>`).join("")
+  + NEWEXTRA.map(x => `<div class="nc"><img src="${IMG[x.img]}" alt="${esc(x.model)}" loading="lazy"><h3 style="margin-top:8px">${esc(x.model)} <span class="tag t-new">2026 új</span></h3><p class="mut">${esc(x.size)} · ${esc(x.mat)}</p><p>${esc(x.txt)}</p><p><a href="${esc(x.off)}" target="_blank" rel="noopener">gyári oldal</a> · bolt még nem található</p></div>`).join("");
+// kalkulátor
+{
+  const calc = () => {
+    const jpy = +$("#c-jpy").value || 0, ship = +$("#c-ship").value || 0, fee = +$("#c-fee").value || 0;
+    const { eur, duty, vat, tot } = landed(jpy, ship, fee);
+    $("#c-out").textContent = `≈ €${fmt(tot)} · ${huf(tot)}`;
+    $("#c-detail").textContent = `Keret €${fmt(eur)} + közvetítő/posta €${fmt(ship)} + vám €${fmt(duty)} + áfa 27% €${fmt(vat)} + futár €${fmt(fee)}`;
+  };
+  ["#c-jpy", "#c-ship", "#c-fee"].forEach(s => $(s).addEventListener("input", calc));
+  document.querySelectorAll("[data-jpy]").forEach(b => b.addEventListener("click", () => { $("#c-jpy").value = b.dataset.jpy; calc(); }));
+  calc();
+}
+$("#rate").textContent = $("#rate2").textContent = `€1 = ${fmt(RATE.eur_huf, 2)} Ft = ¥${fmt(RATE.eur_jpy, 2)}, ${RATE.date}`;
+$("#mmextra").innerHTML = `<h3 style="margin-top:22px">További széles Masaki Matsushima modellek</h3><div class="scroll"><table class="cmp"><thead><tr><th>Modell</th><th>Kép</th><th>Típus</th><th>Méret</th><th>B</th><th>Ár Japánban</th><th>HU-ba hozva</th></tr></thead><tbody>` +
+  FRAMES.filter(f => f.fam === "mm" && !f.isNew && !["mf1278", "mf1320", "mf1279"].includes(f.id)).map(f => `<tr><td><b>${esc(f.model)}</b><br><span class="mut small">${f.year}</span></td><td><img src="${IMG[f.img]}" alt="${esc(f.model)}" style="width:150px;background:#fff;border-radius:4px"></td><td>${esc(f.type)}</td><td class="n">${f.A}□${f.DBL}-${f.T}</td><td class="n">${String(f.B).replace(".", ",")}</td><td class="n"><a href="${esc(f.buy[0].u)}" target="_blank" rel="noopener">¥${fmt(f.jpy)}</a></td><td class="n">≈ €${fmt(f.price)}</td></tr>`).join("") +
+  `</tbody></table></div><p class="small mut">Méretek a gyártói katalógus PDF-ekből; a 2024 vol.2 utáni PDF-ekben a méret és a modell párosítása oldalsorrendből következtetett <span class="tag t-e">becsült</span>. Még: MF-1269 (58□15-145) és MF-1272 (58□14-145) – bolt nem található.</p>`;
+$("#k-n").textContent = FRAMES.length; $("#k-b").textContent = new Set(FRAMES.map(f => f.brand)).size;
+if (innerWidth <= 860) $("#wdet").open = false;
+render();
+}
+</script>
+</body>
+</html>
